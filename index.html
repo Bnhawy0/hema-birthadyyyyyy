@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>A little something for ابراهيم</title>
+<meta name="description" content="A birthday surprise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Italianno&family=Pinyon+Script&family=Amiri:ital,wght@0,400;0,700;1,400&family=El+Messiri:wght@400;500;600;700&display=swap">
+
+<!-- ============================================================
+     EDIT EVERYTHING HERE. This is the only block you need to touch.
+     ============================================================ -->
+<script>
+const CONFIG = {
+  // 1. THE NAME — shown on the password screen, on the envelope and in the greeting.
+  name: "ابراهيم",
+
+  // 2. THE PASSWORD — digits only. Both 172026 and ١٧٢٠٢٦ are accepted.
+  password: "172026",
+
+  // 3. The date under the greeting (day/month).
+  date: "29/12",
+
+  // 4. The letter. Leave a blank line between paragraphs.
+  //    Write it in Arabic if you like — it switches to a right-to-left Arabic font by itself.
+  letter: `Hi, it's me, obviously.
+
+Happy birthday. I hope this year gives you the peace you deserve, the chances that excite you, and a hundred small reasons to smile.
+
+You make ordinary days feel like something worth remembering, just by being in them.
+
+Whatever this year brings, I'm on your side for all of it.`,
+
+  // 5. Who signs the letter.
+  signature: "With all my love,",
+  signatureName: "",
+
+  // 6. Photos. Put image files next to this index.html and write their names here,
+  //    or paste any public https image link. Leave src empty for a placeholder frame.
+  //    Each group becomes its own album with its own pages.
+  photoSections: [
+    { title: "Us", photos: [
+      { src: "", caption: "first date" },
+      { src: "", caption: "that day" },
+      { src: "", caption: "you, laughing" }
+    ]},
+    { title: "little moments", photos: [
+      { src: "", caption: "the texts" },
+      { src: "", caption: "the calls" }
+    ]}
+  ],
+
+  // 7. A video to replay (mp4 link). Leave empty to show a placeholder frame.
+  videoUrl: "",
+  videoPoster: "",
+  videoTitle: "A moment to replay",
+
+  // 8. The counter. Set to "" to hide it.
+  togetherSince: "2024-10-23T23:40:00",
+
+  // 9. The last screen.
+  closingLine: "all these memories we lived them together, i wish we could live them again in our home",
+  closingSignature: "forever yours",
+
+  // 10. Optional background song (mp3 link). Leave empty for silence.
+  musicUrl: ""
+};
+</script>
+<!-- ====================== END OF EDIT BLOCK ====================== -->
+
+<style>
+:root{
+  --bg:#3B0713;
+  --bg-deep:#2A040D;
+  --wine:#5E1026;
+  --wine-light:#7C1836;
+  --cream:#FBF1DF;
+  --cream-2:#F2E1C6;
+  --paper:#FCF6EA;
+  --gold:#D6A75E;
+  --gold-soft:rgba(214,167,94,.55);
+  --ink:#3A1B18;
+  --blue:#3B82F6;
+  --blue-soft:rgba(59,130,246,.55);
+  --shadow:0 30px 60px -28px rgba(0,0,0,.55), 0 4px 14px -6px rgba(0,0,0,.35);
+  --soft:0 10px 30px -14px rgba(0,0,0,.45);
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --script:"Pinyon Script", "Italianno", cursive;
+  --hand:"Italianno", "Pinyon Script", cursive;
+  --arabic:"Amiri", "Geeza Pro", "Noto Naskh Arabic", serif;
+  --arabic-display:"El Messiri", "Amiri", "Geeza Pro", serif;
+  --emoji:"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(90% 55% at 12% 0%, rgba(124,24,54,.75), transparent 70%),
+    radial-gradient(85% 55% at 100% 100%, rgba(59,130,246,.16), transparent 72%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--cream);
+  font-family:var(--serif);
+  min-height:100dvh;
+  overflow-x:hidden;
+}
+.hidden{display:none !important}
+.stage{position:relative;z-index:10}
+
+/* ---------- password gate ---------- */
+#gate{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;
+  background:
+    radial-gradient(90% 55% at 12% 0%, rgba(124,24,54,.85), transparent 70%),
+    radial-gradient(85% 55% at 100% 100%, rgba(59,130,246,.16), transparent 72%),
+    var(--bg);
+  transition:opacity .9s ease, visibility .9s;
+}
+#gate.opening{opacity:0;visibility:hidden;pointer-events:none}
+.gate-card{
+  width:min(100%,360px);
+  background:linear-gradient(180deg,#FDF7EB,var(--cream));
+  border-radius:24px;
+  padding:34px 26px 30px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(214,167,94,.5);
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.gate-card.shake{animation:shake .45s ease}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-9px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(4px)}
+}
+.gate-heart{font-family:var(--emoji);font-size:34px;line-height:1;filter:drop-shadow(0 6px 10px rgba(59,130,246,.35));animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.gate-title{font-family:var(--script);font-size:clamp(2.1rem,9vw,2.8rem);line-height:1.05;color:var(--wine);margin:0}
+.gate-sub{font-family:var(--serif);font-style:italic;font-size:1.05rem;letter-spacing:.16em;color:#8A6A5C;margin:0}
+.gate-sub .ar{font-family:var(--arabic-display);font-style:normal;font-weight:600;letter-spacing:0;direction:rtl;unicode-bidi:isolate;font-size:1.6rem;line-height:1.6;color:var(--wine)}
+#pw{
+  width:100%;margin-top:8px;
+  padding:14px 16px;border-radius:14px;
+  border:1px solid rgba(214,167,94,.75);
+  background:#fff;color:var(--ink);
+  font-family:var(--serif);font-size:1.15rem;letter-spacing:.28em;text-align:center;
+  outline:none;transition:box-shadow .25s,border-color .25s;
+}
+#pw::placeholder{letter-spacing:.12em;color:#B9A38F;font-style:italic}
+#pw:focus{border-color:var(--wine);box-shadow:0 0 0 4px rgba(124,24,54,.14)}
+.gate-btn{
+  margin-top:6px;width:100%;
+  font-family:var(--serif);font-size:.82rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--cream);background:var(--wine);
+  border:none;border-radius:999px;padding:14px 20px;cursor:pointer;
+  transition:transform .18s ease, background .25s ease;
+}
+.gate-btn:hover{background:var(--wine-light)}
+.gate-btn:active{transform:scale(.985)}
+.gate-err{margin:0;min-height:1.1em;font-family:var(--serif);font-style:italic;font-size:.95rem;color:#9E2B2B}
+
+/* ---------- envelope ---------- */
+.envelope-stage{
+  position:fixed;inset:0;z-index:60;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+  transition:opacity 1.1s ease;
+}
+.envelope-stage.opening{opacity:0;pointer-events:none}
+.env-btn{position:relative;background:none;border:none;padding:18px;cursor:pointer;border-radius:28px;display:flex;align-items:center;justify-content:center}
+.env-btn svg{width:min(42vw,190px);height:auto;overflow:visible;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.envelope-pulse{animation:envelope-pulse 3.4s ease-in-out infinite}
+@keyframes envelope-pulse{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.env-heart{font-family:var(--emoji);position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-size:24px;line-height:1;animation:pulse 2.6s ease-in-out infinite}
+.env-label{font-family:var(--serif);font-style:italic;font-size:1.1rem;letter-spacing:.18em;color:rgba(251,241,223,.82);margin:0}
+.env-label .ar{font-family:var(--arabic-display);font-style:normal;font-weight:600;letter-spacing:0;direction:rtl;unicode-bidi:isolate;font-size:1.7rem;line-height:1.6;color:var(--cream)}
+
+/* ---------- burst canvas + falling hearts ---------- */
+#burst{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+#petals{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-60px;line-height:1;will-change:transform,opacity;animation-name:petal-fall;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes petal-fall{
+  0%{opacity:0;transform:translateY(-6vh) rotate(0deg)}
+  8%{opacity:.55}
+  85%{opacity:.45}
+  100%{transform:translate3d(var(--drift),112vh,0) rotate(var(--spin));opacity:0}
+}
+
+/* ---------- intro ---------- */
+.intro-stage{
+  min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:96px 24px;text-align:center;position:relative;isolation:isolate;
+}
+.intro-glow{
+  position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(58% 40% at 50% 50%, rgba(252,246,234,.10), rgba(252,246,234,.03) 70%, transparent 100%);
+}
+.intro-title{font-family:var(--script);color:var(--cream);margin:0;line-height:1.05;text-shadow:0 10px 30px rgba(0,0,0,.45)}
+.intro-hi{display:block;font-size:clamp(2.5rem,12vw,5.2rem)}
+.intro-name{display:block;margin-top:.1em;font-size:clamp(3.4rem,17vw,7.2rem);color:var(--cream)}
+.intro-name.ar{font-family:var(--arabic-display);font-weight:600;direction:rtl;unicode-bidi:isolate;letter-spacing:0;line-height:1.55;font-size:clamp(3rem,15vw,6rem);padding:.06em 0 .18em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.letter-in{display:inline-block;opacity:0;animation:letter-in .9s ease forwards}
+@keyframes letter-in{from{opacity:0;filter:blur(6px);transform:translateY(.22em)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+.soft-in{opacity:0;animation:soft-in 1s ease forwards}
+@keyframes soft-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.intro-meta{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.intro-date{display:flex;align-items:center;gap:16px;font-family:var(--serif);font-size:1.15rem;letter-spacing:.35em;color:rgba(251,241,223,.8);margin:0}
+.rule{display:block;width:44px;height:1px;background:var(--gold-soft)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:46px;padding:12px 30px;
+  border-radius:999px;border:1px solid var(--gold-soft);
+  background:rgba(252,246,234,.08);
+  color:var(--cream);
+  font-family:var(--serif);font-size:.8rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;
+  cursor:pointer;backdrop-filter:blur(6px);
+  transition:background .3s ease, transform .18s ease, border-color .3s ease;
+}
+.btn:hover{background:rgba(252,246,234,.16);border-color:var(--gold)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- letter ---------- */
+.letter-stage{min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:56px 16px 72px}
+.letter-wrap{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center}
+.paper{
+  position:relative;width:100%;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(180deg, rgba(242,225,198,.55), transparent 32%),
+    repeating-linear-gradient(0deg, transparent 0 2.15rem, rgba(214,167,94,.22) 2.15rem calc(2.15rem + 1px));
+  border-radius:20px;
+  padding:52px 22px 44px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transform-origin:top;
+  animation:letter-unfold 1.4s cubic-bezier(.25,.8,.3,1) both;
+}
+@keyframes letter-unfold{from{opacity:0;transform:perspective(1200px) rotateX(-65deg) scaleY(.45)}to{opacity:1;transform:perspective(1200px) rotateX(0) scaleY(1)}}
+.paper-seal{font-family:var(--emoji);position:absolute;top:-14px;right:-6px;font-size:34px;transform:rotate(12deg);filter:drop-shadow(0 6px 10px rgba(59,130,246,.35))}
+.letter-body{font-family:var(--hand);font-size:clamp(1.5rem,6vw,1.95rem);line-height:2.15rem;color:var(--ink);margin:0}
+.letter-body p{margin:0 0 1.1em;unicode-bidi:plaintext}
+.letter-body p:last-child{margin-bottom:0}
+.letter-body p.ar-par{font-family:var(--arabic);font-size:clamp(1.05rem,4.3vw,1.3rem);line-height:2.15rem;text-align:right}
+.word{display:inline-block;margin-right:.26em;opacity:0;animation:write-word .5s ease forwards}
+@keyframes write-word{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+.paper.written .word{animation:none;opacity:1;filter:none}
+.signature{margin:34px 0 0;text-align:right;font-family:var(--script);font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.35;color:var(--wine)}
+.signature .ar{font-family:var(--arabic-display);font-weight:600;direction:rtl;unicode-bidi:isolate;letter-spacing:0;line-height:1.7;font-size:.78em}
+.letter-continue{margin-top:40px}
+
+/* ---------- hearts bouquet ---------- */
+.hearts-stage{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:64px 20px;text-align:center}
+.stage-title{font-family:var(--script);font-size:clamp(2.6rem,11vw,4.4rem);line-height:1.1;color:var(--cream);margin:0}
+.heart-panel{
+  position:relative;
+  width:min(86vw,330px);height:min(120vw,460px);
+  border-radius:26px;
+  background:radial-gradient(75% 60% at 50% 45%, #2A040D, #16020A 85%);
+  box-shadow:var(--shadow), inset 0 0 0 1px rgba(214,167,94,.18);
+  overflow:hidden;
+}
+.heart-panel canvas{display:block;width:100%;height:100%}
+.hearts-controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ---------- memories ---------- */
+.memories-stage{padding:72px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:56px}
+#albums{width:100%;display:flex;flex-direction:column;align-items:center;gap:64px}
+.memories-head{font-family:var(--script);font-size:clamp(2.8rem,12vw,4.6rem);line-height:1.1;color:var(--cream);margin:0;text-align:center}
+.album-section{width:100%;max-width:620px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.album-title{font-family:var(--script);font-size:clamp(1.9rem,7.5vw,2.6rem);color:var(--cream);margin:0;text-align:center}
+.album{
+  width:100%;max-width:390px;
+  background:var(--cream);
+  border:10px solid var(--wine);
+  border-radius:16px;
+  padding:14px 14px 18px;
+  box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.album-photo{
+  width:100%;aspect-ratio:4/5;max-height:min(56dvh,470px);border-radius:8px;overflow:hidden;position:relative;
+  background:
+    radial-gradient(70% 60% at 30% 20%, rgba(59,130,246,.22), transparent 70%),
+    linear-gradient(160deg, var(--wine), #4A0A18 60%, #2A040D);
+  display:flex;align-items:center;justify-content:center;
+}
+.album-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.album-photo .ph{font-family:var(--emoji);font-size:44px;opacity:.35}
+.album-caption{font-family:var(--script);font-size:clamp(1.7rem,7vw,2.2rem);color:var(--wine);margin:0;line-height:1.2;text-align:center}
+.album-num{font-family:var(--serif);font-size:.85rem;letter-spacing:.2em;color:#A08A76}
+.album-nav{display:flex;align-items:center;gap:22px;margin-top:2px}
+.nav-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(214,167,94,.45);background:rgba(252,246,234,.06);color:var(--cream);
+  font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .25s ease,opacity .25s ease;
+}
+.nav-btn:hover{background:rgba(252,246,234,.16)}
+.nav-btn[disabled]{opacity:.3;cursor:default}
+.album-count{font-family:var(--serif);font-style:italic;font-size:.95rem;color:rgba(251,241,223,.75)}
+.album-page{animation:page-next .55s ease both}
+@keyframes page-next{from{opacity:.2;transform:perspective(1400px) rotateY(-70deg)}to{opacity:1;transform:perspective(1400px) rotateY(0)}}
+.album-page.prev{animation-name:page-prev}
+@keyframes page-prev{from{opacity:.2;transform:perspective(1400px) rotateY(70deg)}to{opacity:1;transform:perspective(1400px) rotateY(0)}}
+
+/* ---------- video + counter + closing ---------- */
+.section{width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 4px}
+.section-title{font-family:var(--script);font-size:clamp(2rem,8vw,2.9rem);color:var(--cream);margin:0;text-align:center}
+.video-frame{width:100%;border-radius:16px;overflow:hidden;background:#1E0309;box-shadow:var(--shadow);aspect-ratio:9/16;max-height:70dvh;display:flex;align-items:center;justify-content:center;position:relative}
+.video-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.video-frame .ph{display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(251,241,223,.6);font-family:var(--serif);font-style:italic}
+.video-frame .ph .big{font-family:var(--emoji);font-size:42px;opacity:.5}
+.counter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:420px}
+.tile{
+  background:rgba(252,246,234,.07);
+  border:1px solid rgba(214,167,94,.3);
+  border-radius:14px;padding:12px 4px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  backdrop-filter:blur(4px);
+}
+.tile b{font-family:var(--serif);font-size:clamp(1.2rem,5.4vw,1.6rem);font-weight:500;color:var(--cream);font-variant-numeric:tabular-nums}
+.tile span{font-family:var(--serif);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(251,241,223,.6)}
+.since{font-family:var(--serif);font-style:italic;font-size:.95rem;color:rgba(251,241,223,.7);margin:0;text-align:center}
+/* room at the end of the page so a host badge in the bottom-right corner
+   never sits on the counter line or the last button */
+body{padding-bottom:104px}
+#counterSection{padding-bottom:24px}
+.closing{min-height:100dvh;padding:40px 20px 72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center}
+.closing-line{font-family:var(--script);font-size:clamp(1.9rem,8vw,3rem);line-height:1.35;color:var(--cream);margin:0;max-width:640px}
+.closing-sign{font-family:var(--script);font-size:clamp(1.6rem,6.5vw,2.2rem);color:var(--gold);margin:0}
+.closing-sign.ar{font-family:var(--arabic-display);font-weight:600;direction:rtl;unicode-bidi:isolate;letter-spacing:0;line-height:1.7}
+
+/* ---------- music button ---------- */
+#musicBtn{
+  position:fixed;top:14px;right:14px;z-index:70;
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(214,167,94,.5);background:rgba(42,4,13,.55);color:var(--cream);
+  font-size:16px;cursor:pointer;backdrop-filter:blur(6px);
+}
+
+/* ---------- lightbox ---------- */
+#lightbox{position:fixed;inset:0;z-index:120;background:rgba(20,2,8,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+#lightbox img{max-width:100%;max-height:88dvh;border-radius:10px;box-shadow:var(--shadow)}
+#lightbox .close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(214,167,94,.5);background:rgba(42,4,13,.6);color:var(--cream);font-size:18px;cursor:pointer}
+
+@media (max-width:400px){
+  .counter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion: reduce){
+  .envelope-pulse,.gate-heart,.env-heart{animation:none}
+  .petal{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- password gate -->
+<div id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <div class="gate-heart">💙</div>
+    <h1 class="gate-title">A little something</h1>
+    <p class="gate-sub">for <span class="ar" id="gateName"></span></p>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="new-password" placeholder="password" aria-label="Password">
+    <button class="gate-btn" type="submit">Open</button>
+    <p class="gate-err" id="gateErr" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<!-- envelope -->
+<div class="envelope-stage hidden" id="envelopeStage">
+  <button class="env-btn" id="envBtn" type="button" aria-label="Tap to open">
+    <svg viewBox="0 0 120 96" aria-hidden="true" class="envelope-pulse">
+      <rect x="4" y="22" width="112" height="70" rx="9" fill="#FBF1DF" stroke="#D6A75E" stroke-width="1.5"></rect>
+      <path d="M6 90 L47 56 M114 90 L73 56" stroke="#D6A75E" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      <path d="M7 25 Q60 74 113 25 Z" fill="#F2E1C6" stroke="#D6A75E" stroke-width="1.5" stroke-linejoin="round"></path>
+    </svg>
+    <span class="env-heart" aria-hidden="true">💙</span>
+  </button>
+  <p class="env-label">Tap to open, <span class="ar" id="envName"></span></p>
+</div>
+
+<canvas id="burst" class="hidden"></canvas>
+<div id="petals" class="hidden"></div>
+
+<!-- intro -->
+<section class="stage intro-stage hidden" id="introStage">
+  <div class="intro-glow"></div>
+  <h1 class="intro-title" id="introTitle">
+    <span class="intro-hi" id="introHi"></span>
+    <span class="intro-name" id="introName"></span>
+  </h1>
+  <div class="intro-meta" id="introMeta">
+    <p class="intro-date"><span class="rule"></span><span id="introDate"></span><span class="rule"></span></p>
+    <button class="btn" id="toLetter" type="button">Continue</button>
+  </div>
+</section>
+
+<!-- letter -->
+<section class="stage letter-stage hidden" id="letterStage">
+  <div class="letter-wrap">
+    <article class="paper" id="paper">
+      <div class="paper-seal">💙</div>
+      <div class="letter-body" id="letterBody"></div>
+      <p class="signature" id="letterSign"></p>
+    </article>
+    <button class="btn letter-continue hidden" id="toHearts" type="button">Continue</button>
+  </div>
+</section>
+
+<!-- hearts bouquet -->
+<section class="stage hearts-stage hidden" id="heartsStage">
+  <h2 class="stage-title">A bouquet of hearts</h2>
+  <div class="heart-panel"><canvas id="heartCanvas"></canvas></div>
+  <div class="hearts-controls">
+    <button class="btn" id="pauseHeart" type="button">Pause animation</button>
+    <button class="btn" id="replayHeart" type="button">Replay bouquet</button>
+  </div>
+  <button class="btn" id="toMemories" type="button">Our memories</button>
+</section>
+
+<!-- memories -->
+<section class="stage memories-stage hidden" id="memoriesStage">
+  <h2 class="memories-head">Our memories</h2>
+  <div id="albums"></div>
+  <section class="section" id="videoSection"></section>
+  <section class="section" id="counterSection"></section>
+</section>
+
+<!-- closing -->
+<section class="stage closing hidden" id="closingStage">
+  <span class="rule"></span>
+  <p class="closing-line" id="closingLine"></p>
+  <p class="closing-sign" id="closingSign"></p>
+  <button class="btn" id="replayAll" type="button">Replay from the start</button>
+</section>
+
+<button id="musicBtn" class="hidden" type="button" aria-label="Pause music">♪</button>
+
+<script>
+(function(){
+  "use strict";
+  const CFG = CONFIG;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const AR = /[\u0600-\u06FF]/;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- shared helpers ---------- */
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  // Arabic-Indic and Persian digits -> ASCII, then strip spaces and separators.
+  function normaliseDigits(s){
+    return String(s)
+      .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0))
+      .replace(/[\u066B\u066C\u060C,\s]/g, "");
+  }
+
+  /* ---------- password gate ---------- */
+  const gate = $("#gate"), gateForm = $("#gateForm"), pw = $("#pw"), gateErr = $("#gateErr");
+  $("#gateName").textContent = CFG.name;
+  $("#envName").textContent = CFG.name;
+
+  gateForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (normaliseDigits(pw.value) === normaliseDigits(CFG.password)) {
+      gate.classList.add("opening");
+      setTimeout(() => gate.classList.add("hidden"), 950);
+      show("envelope");
+    } else {
+      gateErr.textContent = "That's not it. Try again.";
+      gateForm.classList.remove("shake");
+      void gateForm.offsetWidth;
+      gateForm.classList.add("shake");
+      pw.select();
+    }
+  });
+
+  /* ---------- stage manager ---------- */
+  const stages = {
+    envelope: $("#envelopeStage"),
+    intro: $("#introStage"),
+    letter: $("#letterStage"),
+    hearts: $("#heartsStage"),
+    memories: $("#memoriesStage"),
+    closing: $("#closingStage")
+  };
+  function show(name){
+    Object.keys(stages).forEach(k => stages[k].classList.toggle("hidden", k !== name));
+    if (name === "envelope") { envelope(); }
+    if (name === "intro") { intro(); }
+    if (name === "letter") { letter(); }
+    if (name === "hearts") { hearts(); }
+    if (name === "memories") { window.scrollTo({top:0}); }
+    if (name === "closing") { window.scrollTo({top:0}); }
+  }
+
+  /* ---------- envelope + burst ---------- */
+  const burstCanvas = $("#burst"), petals = $("#petals");
+  $("#envBtn").addEventListener("click", function(){
+    const s = $("#envelopeStage");
+    s.classList.add("opening");
+    setTimeout(() => s.classList.add("hidden"), 1100);
+    burstCanvas.classList.remove("hidden");
+    petals.classList.remove("hidden");
+    startBurst();
+    startPetals();
+    setTimeout(() => show("intro"), 2700);
+  });
+
+  function envelope(){
+    $("#envelopeStage").classList.remove("opening", "hidden");
+    burstCanvas.classList.add("hidden");
+    petals.classList.add("hidden");
+    stopBurst();
+  }
+
+  /* ---------- the blue heart burst (Apple emoji, drawn to canvas) ---------- */
+  const HEART = "💙";
+  const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  const sprites = {};
+  function sprite(size){
+    if (sprites[size]) return sprites[size];
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const c = document.createElement("canvas");
+    c.width = c.height = Math.ceil(size * dpr);
+    const g = c.getContext("2d");
+    g.scale(dpr, dpr);
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.font = (size * 0.84) + "px " + EMOJI_FONT;
+    g.fillText(HEART, size / 2, size / 2);
+    sprites[size] = c;
+    return c;
+  }
+  function buildSprites(){
+    Object.keys(sprites).forEach(k => delete sprites[k]);
+    [64, 96, 128, 160].forEach(sprite);
+  }
+  buildSprites();
+  // The emoji font may still be loading on first paint; rebuild the sprites once it is ready.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildSprites);
+  function spriteFor(size){
+    let best = 64;
+    for (const s of [64, 96, 128, 160]) if (Math.abs(s - size) < Math.abs(best - size)) best = s;
+    return sprite(best);
+  }
+
+  const burst = { items: [], raf: 0, running: false };
+  function startBurst(){
+    stopBurst();
+    const ctx = burstCanvas.getContext("2d");
+    const count = reduce ? 120 : 220;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    burst.items = Array.from({length: count}, function(){
+      const r1 = rand(-3.4, 3.4);
+      return {
+        size: rand(22, 74),
+        tx: rand(-0.56, 0.56),
+        ty: rand(-0.56, 0.56),
+        r1: r1,
+        r2: r1 + rand(-2.4, 2.4),
+        delay: rand(0, reduce ? 400 : 2000),
+        duration: rand(reduce ? 1200 : 3600, reduce ? 1800 : 5200)
+      };
+    });
+    let t0 = performance.now();
+    function resize(){
+      const p = Math.min(window.devicePixelRatio || 1, 2);
+      burstCanvas.width = Math.round(window.innerWidth * p);
+      burstCanvas.height = Math.round(window.innerHeight * p);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+    const easeInQuad = t => t * t;
+    burst.running = true;
+    function frame(now){
+      if (!burst.running) return;
+      const W = window.innerWidth, H = window.innerHeight;
+      const p = burstCanvas.width / W;
+      ctx.setTransform(p, 0, 0, p, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      let alive = false;
+      const elapsed = now - t0;
+      for (const it of burst.items){
+        const t = (elapsed - it.delay) / it.duration;
+        if (t >= 1) continue;
+        alive = true;
+        if (t <= 0) continue;
+        let x, y, scale, rot, alpha;
+        if (t < 0.4){
+          const n = easeOutCubic(t / 0.4);
+          x = it.tx * W * n;
+          y = it.ty * H * n;
+          scale = 0.08 + 0.92 * n;
+          rot = it.r1 * n;
+          alpha = Math.min(1, t / 0.06);
+        } else {
+          const n = (t - 0.4) / 0.6;
+          x = it.tx * W * (1 + 0.1 * n);
+          y = it.ty * H + 0.62 * H * easeInQuad(n);
+          scale = 1 - 0.08 * n;
+          rot = it.r1 + (it.r2 - it.r1) * n;
+          alpha = n < 0.35 ? 1 : 1 - (n - 0.35) / 0.65;
+        }
+        const h = it.size * scale;
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.translate(W / 2 + x, H / 2 + y);
+        ctx.rotate(rot);
+        ctx.drawImage(spriteFor(it.size), -h / 2, -h / 2, h, h);
+        ctx.setTransform(p, 0, 0, p, 0, 0);
+      }
+      ctx.globalAlpha = 1;
+      if (alive) burst.raf = requestAnimationFrame(frame);
+      else { burst.running = false; ctx.clearRect(0, 0, W, H); }
+    }
+    burst.raf = requestAnimationFrame(frame);
+    window.addEventListener("resize", resize);
+  }
+  function stopBurst(){
+    burst.running = false;
+    cancelAnimationFrame(burst.raf);
+    const ctx = burstCanvas.getContext("2d");
+    ctx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+  }
+
+  /* ---------- falling hearts, continuously ---------- */
+  function startPetals(){
+    if (petals.dataset.built) return;
+    petals.dataset.built = "1";
+    const n = reduce ? 0 : 11;
+    for (let i = 0; i < n; i++){
+      const el = document.createElement("span");
+      const size = rand(16, 30);
+      el.className = "petal";
+      el.textContent = HEART;
+      el.style.fontSize = size + "px";
+      el.style.left = rand(2, 96).toFixed(1) + "%";
+      el.style.setProperty("--drift", rand(-18, 18).toFixed(1) + "vw");
+      el.style.setProperty("--spin", rand(-420, 420).toFixed(0) + "deg");
+      el.style.animationDelay = rand(2500, 16000).toFixed(0) + "ms";
+      el.style.animationDuration = rand(13000, 22000).toFixed(0) + "ms";
+      el.style.opacity = 0;
+      petals.appendChild(el);
+    }
+  }
+
+  /* ---------- intro ---------- */
+  function intro(){
+    const hi = $("#introHi"), nameEl = $("#introName"), meta = $("#introMeta"), dateEl = $("#introDate");
+    const text = "Happy Birthday,";
+    hi.innerHTML = "";
+    Array.from(text).forEach(function(ch, i){
+      const span = document.createElement("span");
+      span.className = "letter-in";
+      span.textContent = ch === " " ? "\u00A0" : ch;
+      span.style.animationDelay = (500 + i * 110) + "ms";
+      hi.appendChild(span);
+    });
+    const nameStart = 2450;
+    nameEl.textContent = CFG.name;
+    nameEl.className = "intro-name" + (AR.test(CFG.name) ? " ar" : "");
+    nameEl.classList.add("soft-in");
+    nameEl.style.animationDelay = nameStart + "ms";
+    dateEl.textContent = CFG.date || "";
+    meta.classList.remove("soft-in");
+    void meta.offsetWidth;
+    meta.classList.add("soft-in");
+    meta.style.animationDelay = (nameStart + CFG.name.length * 110 + 500) + "ms";
+  }
+
+  /* ---------- letter ---------- */
+  let letterTimer = 0;
+  function letter(){
+    const body = $("#letterBody"), sign = $("#letterSign"), paper = $("#paper"), next = $("#toHearts");
+    const isAr = AR.test(CFG.letter);
+    body.className = "letter-body";
+    body.innerHTML = "";
+    let delay = 900;
+    CFG.letter.trim().split(/\n\s*\n/).forEach(function(par){
+      const p = document.createElement("p");
+      const parAr = AR.test(par);
+      p.dir = parAr ? "rtl" : "ltr";
+      if (parAr) p.className = "ar-par";
+      par.trim().split(/\s+/).forEach(function(word){
+        const span = document.createElement("span");
+        span.className = "word";
+        span.textContent = word;
+        span.style.animationDelay = delay + "ms";
+        span.style.animationDuration = Math.max(260, word.length * 60) + "ms";
+        delay += word.length * 24 + (/[.!?…]$/.test(word) ? 320 : /[,;—]/.test(word) ? 120 : 30);
+        p.appendChild(span);
+      });
+      body.appendChild(p);
+    });
+    const signIsAr = AR.test(CFG.signature + " " + CFG.signatureName);
+    sign.className = "signature" + (signIsAr ? " ar" : "");
+    sign.innerHTML = "";
+    sign.appendChild(document.createTextNode(CFG.signature));
+    if (CFG.signatureName){
+      sign.appendChild(document.createElement("br"));
+      const nm = document.createElement("span");
+      if (AR.test(CFG.signatureName)) nm.className = "ar";
+      nm.textContent = CFG.signatureName;
+      sign.appendChild(nm);
+    }
+    sign.style.opacity = 0;
+    sign.style.animation = "write-word 1.6s ease " + (delay + 400) + "ms forwards";
+    next.classList.add("hidden");
+    paper.classList.remove("written");
+    clearTimeout(letterTimer);
+    letterTimer = setTimeout(finishLetter, delay + 2400);
+    paper.onclick = finishLetter;
+  }
+  function finishLetter(){
+    clearTimeout(letterTimer);
+    $("#paper").classList.add("written");
+    $("#toHearts").classList.remove("hidden");
+  }
+  $("#toLetter").addEventListener("click", function(){ show("letter"); window.scrollTo({top:0}); });
+  $("#toHearts").addEventListener("click", function(){ show("hearts"); window.scrollTo({top:0}); });
+
+  /* ---------- the heart bouquet: a heart built out of blue hearts ---------- */
+  const hc = $("#heartCanvas");
+  const heartState = { raf: 0, running: false, t0: 0, paused: false, angle: 0 };
+  let heartPoints = null;
+
+  function buildHeartPoints(){
+    // points inside the classic heart curve (x^2 + y^2 - 1)^3 - x^2 y^3 <= 0
+    const pts = [];
+    const inside = (x, y) => {
+      const a = x * x + y * y - 1;
+      return a * a * a - x * x * y * y * y <= 0;
+    };
+    let guard = 0;
+    while (pts.length < 700 && guard < 200000){
+      guard++;
+      const x = rand(-1.25, 1.25);
+      const y = rand(-1.15, 1.0);
+      if (!inside(x, y)) continue;
+      const r = Math.min(1, Math.hypot(x, y) / 1.25);
+      const z = rand(-1, 1) * Math.sqrt(Math.max(0, 1 - r * r)) * 0.45;
+      pts.push({x: x, y: y, z: z, s: rand(0.55, 1), d: rand(0, 900)});
+    }
+    return pts;
+  }
+
+  function hearts(){
+    if (!heartPoints) heartPoints = buildHeartPoints();
+    heartState.paused = false;
+    $("#pauseHeart").textContent = "Pause animation";
+    heartState.t0 = performance.now();
+    heartState.running = true;
+    cancelAnimationFrame(heartState.raf);
+    const ctx = hc.getContext("2d");
+    function frame(now){
+      if (!heartState.running) return;
+      const rect = hc.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (hc.width !== Math.round(rect.width * dpr) || hc.height !== Math.round(rect.height * dpr)){
+        hc.width = Math.round(rect.width * dpr);
+        hc.height = Math.round(rect.height * dpr);
+      }
+      const W = rect.width, H = rect.height;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      if (!heartState.paused) heartState.angle += 0.006;
+      const t = now - heartState.t0;
+      const scale = Math.min(W, H) * 0.34;
+      const cosA = Math.cos(heartState.angle), sinA = Math.sin(heartState.angle);
+      const focal = 3.4;
+      const proj = heartPoints.map(function(p){
+        const x = p.x * cosA + p.z * sinA;
+        const z = -p.x * sinA + p.z * cosA;
+        const persp = focal / (focal - z);
+        const bloom = Math.max(0, Math.min(1, (t - p.d) / 700));
+        const ease = 1 - Math.pow(1 - bloom, 3);
+        return {
+          sx: W / 2 + x * scale * persp,
+          sy: H / 2 - (p.y - 0.02) * scale * persp,
+          size: 30 * p.s * persp * ease * (0.7 + 0.5 * (z + 1) / 2),
+          alpha: (0.35 + 0.65 * ((z + 1) / 2)) * ease,
+          z: z
+        };
+      }).sort((a, b) => a.z - b.z);
+      const spriteCanvas = sprite(96);
+      for (const q of proj){
+        if (q.size <= 0.4 || q.alpha <= 0.01) continue;
+        ctx.globalAlpha = Math.min(1, q.alpha);
+        ctx.drawImage(spriteCanvas, q.sx - q.size / 2, q.sy - q.size / 2, q.size, q.size);
+      }
+      ctx.globalAlpha = 1;
+      heartState.raf = requestAnimationFrame(frame);
+    }
+    heartState.raf = requestAnimationFrame(frame);
+  }
+  $("#pauseHeart").addEventListener("click", function(){
+    heartState.paused = !heartState.paused;
+    this.textContent = heartState.paused ? "Resume animation" : "Pause animation";
+  });
+  $("#replayHeart").addEventListener("click", function(){ hearts(); });
+
+  /* ---------- memories ---------- */
+  function buildAlbums(){
+    const host = $("#albums");
+    host.innerHTML = "";
+    (CFG.photoSections || []).forEach(function(section){
+      const wrap = document.createElement("section");
+      wrap.className = "album-section";
+
+      const h = document.createElement("h3");
+      h.className = "album-title";
+      h.textContent = section.title;
+      wrap.appendChild(h);
+
+      const album = document.createElement("div");
+      album.className = "album";
+      const photo = document.createElement("div");
+      photo.className = "album-photo";
+      const caption = document.createElement("p");
+      caption.className = "album-caption";
+      const num = document.createElement("div");
+      num.className = "album-num";
+      const nav = document.createElement("div");
+      nav.className = "album-nav";
+      const prev = document.createElement("button");
+      prev.className = "nav-btn"; prev.type = "button"; prev.innerHTML = "&#8249;"; prev.setAttribute("aria-label", "Previous page");
+      const next = document.createElement("button");
+      next.className = "nav-btn"; next.type = "button"; next.innerHTML = "&#8250;"; next.setAttribute("aria-label", "Next page");
+      const count = document.createElement("span");
+      count.className = "album-count";
+
+      album.appendChild(photo); album.appendChild(caption); album.appendChild(num);
+      nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next);
+      wrap.appendChild(album); wrap.appendChild(nav);
+      host.appendChild(wrap);
+
+      let i = 0;
+      function render(dir){
+        const item = section.photos[i] || {};
+        photo.innerHTML = "";
+        if (item.src){
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.caption || "";
+          img.loading = "lazy";
+          photo.appendChild(img);
+          photo.style.cursor = "zoom-in";
+          photo.onclick = function(){ lightbox(item.src); };
+        } else {
+          const ph = document.createElement("span");
+          ph.className = "ph";
+          ph.textContent = HEART;
+          photo.appendChild(ph);
+          photo.style.cursor = "default";
+          photo.onclick = null;
+        }
+        caption.textContent = item.caption || "";
+        num.textContent = String(i + 1);
+        count.textContent = "Page " + (i + 1) + " of " + section.photos.length;
+        prev.disabled = i === 0;
+        next.disabled = i === section.photos.length - 1;
+        if (dir){
+          album.classList.remove("album-page", "prev");
+          void album.offsetWidth;
+          album.classList.add("album-page");
+          if (dir < 0) album.classList.add("prev");
+        }
+      }
+      prev.addEventListener("click", function(){ if (i > 0){ i--; render(-1); } });
+      next.addEventListener("click", function(){ if (i < section.photos.length - 1){ i++; render(1); } });
+      let startX = null;
+      album.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, {passive: true});
+      album.addEventListener("touchend", function(e){
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) < 45) return;
+        if (dx < 0 && i < section.photos.length - 1){ i++; render(1); }
+        if (dx > 0 && i > 0){ i--; render(-1); }
+      });
+      render(0);
+    });
+  }
+
+  function lightbox(src){
+    const box = document.createElement("div");
+    box.id = "lightbox";
+    const img = document.createElement("img");
+    img.src = src;
+    const close = document.createElement("button");
+    close.className = "close"; close.type = "button"; close.innerHTML = "&times;"; close.setAttribute("aria-label", "Close");
+    box.appendChild(img); box.appendChild(close);
+    box.addEventListener("click", function(e){ if (e.target === box || e.target === close) box.remove(); });
+    document.body.appendChild(box);
+  }
+
+  /* ---------- video ---------- */
+  function buildVideo(){
+    const host = $("#videoSection");
+    host.innerHTML = "";
+    if (!CFG.videoTitle) return;
+    const h = document.createElement("h3");
+    h.className = "section-title"; h.textContent = CFG.videoTitle;
+    const frame = document.createElement("div");
+    frame.className = "video-frame";
+    if (CFG.videoUrl){
+      const v = document.createElement("video");
+      v.src = CFG.videoUrl;
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = "metadata";
+      if (CFG.videoPoster) v.poster = CFG.videoPoster;
+      frame.appendChild(v);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "ph";
+      ph.innerHTML = '<span class="big">💙</span><span>a video goes here</span>';
+      frame.appendChild(ph);
+    }
+    host.appendChild(h); host.appendChild(frame);
+  }
+
+  /* ---------- counter ---------- */
+  function buildCounter(){
+    const host = $("#counterSection");
+    host.innerHTML = "";
+    if (!CFG.togetherSince) return;
+    const since = new Date(CFG.togetherSince);
+    if (isNaN(since)) return;
+    const h = document.createElement("h3");
+    h.className = "section-title"; h.textContent = "Our time together";
+    const grid = document.createElement("div");
+    grid.className = "counter-grid";
+    const sinceLine = document.createElement("p");
+    sinceLine.className = "since";
+    sinceLine.textContent = "since " + since.toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"}) + ", " +
+      since.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"});
+    host.appendChild(h); host.appendChild(grid); host.appendChild(sinceLine);
+
+    const goOn = document.createElement("button");
+    goOn.className = "btn";
+    goOn.type = "button";
+    goOn.textContent = "One last thing";
+    goOn.addEventListener("click", function(){ show("closing"); window.scrollTo({top:0}); });
+    host.appendChild(goOn);
+
+    function parts(){
+      const now = new Date();
+      let y = now.getFullYear() - since.getFullYear();
+      let m = now.getMonth() - since.getMonth();
+      let d = now.getDate() - since.getDate();
+      let hh = now.getHours() - since.getHours();
+      let mm = now.getMinutes() - since.getMinutes();
+      if (mm < 0){ mm += 60; hh--; }
+      if (hh < 0){ hh += 24; d--; }
+      if (d < 0){
+        const prev = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        d += prev; m--;
+      }
+      if (m < 0){ m += 12; y--; }
+      return [y, m, d, hh, mm];
+    }
+    const labels = [["year","years"], ["month","months"], ["day","days"], ["hour","hours"], ["minute","minutes"]];
+    const cells = labels.map(function(label){
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      const b = document.createElement("b"); b.textContent = "0";
+      const s = document.createElement("span"); s.textContent = label[1];
+      tile.appendChild(b); tile.appendChild(s);
+      grid.appendChild(tile);
+      return {num: b, word: s, one: label[0], many: label[1]};
+    });
+    function tick(){
+      const p = parts();
+      cells.forEach((c, i) => {
+        c.num.textContent = String(p[i]);
+        c.word.textContent = p[i] === 1 ? c.one : c.many;
+      });
+    }
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  /* ---------- closing ---------- */
+  function buildClosing(){
+    $("#closingLine").textContent = CFG.closingLine || "";
+    const s = $("#closingSign");
+    s.textContent = CFG.closingSignature || "";
+    s.className = "closing-sign" + (AR.test(CFG.closingSignature || "") ? " ar" : "");
+  }
+  $("#replayAll").addEventListener("click", function(){
+    stopBurst();
+    show("envelope");
+    window.scrollTo({top:0});
+  });
+  $("#toMemories").addEventListener("click", function(){
+    show("memories");
+    if (!document.body.dataset.memories){ buildAll(); document.body.dataset.memories = "1"; }
+    window.scrollTo({top:0});
+  });
+
+  function buildAll(){
+    buildAlbums();
+    buildVideo();
+    buildCounter();
+    buildClosing();
+  }
+
+  /* ---------- optional music ---------- */
+  if (CFG.musicUrl){
+    const btn = $("#musicBtn");
+    const audio = new Audio(CFG.musicUrl);
+    audio.loop = true;
+    btn.classList.remove("hidden");
+    btn.addEventListener("click", function(){
+      if (audio.paused){ audio.play(); btn.textContent = "❚❚"; }
+      else { audio.pause(); btn.textContent = "♪"; }
+    });
+  }
+
+  /* start on the gate */
+  buildAll();
+  document.body.dataset.memories = "1";
+})();
+</script>
+</body>
+</html>
